@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Chat with File Sharing</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <h2><i class="fas fa-users"></i> Chat Room</h2>
+        <div class="user-info">
+          <div class="avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="username" id="current-username">You</div>
+        </div>
+
+        <div class="online-users">
+          <h3>
+            <i class="fas fa-user-friends"></i> Online Users (<span
+              id="user-count"
+              >1</span
+            >)
+          </h3>
+          <ul id="users-list">
+            <li>You</li>
+          </ul>
+        </div>
+
+        <div class="file-drop-zone" id="file-drop-zone">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Drag & Drop files here</p>
+          <p class="hint">or click to select</p>
+          <input type="file" id="file-input" multiple style="display: none" />
+        </div>
+      </div>
+
+      <div class="main-chat">
+        <div class="chat-header">
+          <h2><i class="fas fa-comments"></i> Group Chat</h2>
+          <div class="connection-status">
+            <span class="status-indicator connected"></span>
+            <span>Connected</span>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="system-message">
+            <i class="fas fa-info-circle"></i> Welcome to the group chat!
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-tools">
+            <button id="image-btn" class="tool-btn" title="Send Image">
+              <i class="fas fa-image"></i>
+            </button>
+            <button id="file-btn" class="tool-btn" title="Send File">
+              <i class="fas fa-paperclip"></i>
+            </button>
+            <input
+              type="file"
+              id="image-input"
+              accept="image/*"
+              style="display: none"
+            />
+            <input type="file" id="attachment-input" style="display: none" />
+          </div>
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Type your message here..."
+          />
+          <button id="send-btn"><i class="fas fa-paper-plane"></i> Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="username-modal" class="modal">
+      <div class="modal-content">
+        <h2>Join Group Chat</h2>
+        <p>Enter your username to join the chat:</p>
+        <input
+          type="text"
+          id="username-input"
+          placeholder="Your username"
+          maxlength="20"
+        />
+        <button id="join-btn">Join Chat</button>
+      </div>
+    </div>
+
+    <script src="client.js"></script>
+  </body>
+</html>
